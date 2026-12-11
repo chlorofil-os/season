@@ -1,0 +1,46 @@
+{
+  "name": "season",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Season \u2014 Hierarchical, card-based todo and planning app built on ChloroFilOS",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "desktop:build": "node scripts/desktop-build.mjs",
+    "runtime:build": "node scripts/build-runtime.mjs",
+    "desktop": "vite build && npm run desktop:build && electron .",
+    "desktop:dev": "npm run desktop:build && SEASON_DESKTOP_DEV_URL=http://localhost:5173/ electron .",
+    "desktop:dist": "vite build && npm run desktop:build && electron-builder --config electron-builder.yml",
+    "release": "node scripts/release.mjs",
+    "seed:perf": "vite-node scripts/perf-seed.ts --"
+  },
+  "dependencies": {
+    "@chlorofil-os/core": "^0.1.0",
+    "@chlorofil-os/react": "^0.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "~5.6.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "@types/node": "^24.0.0"
+  },
+  "main": "dist-electron/main.js"
+}

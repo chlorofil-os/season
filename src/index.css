@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Host page frame. The shell's top element is `h-full`, so it fills only what its ancestors give
+ * it: without a height on html, body and #root it collapses to its content (the top band of the
+ * viewport on an empty workspace). The framework's own app sets the same on its index.html
+ * (`h-full` on html/body/#root, body `bg-background text-foreground`, `color-scheme` per theme).
+ */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    color-scheme: light;
+    /* Native checkboxes, radios and ranges in Season's accent instead of browser blue. */
+    accent-color: hsl(var(--primary));
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  /*
+   * The shell draws every tile header's child count and has no per-type switch. On the Focus tile
+   * that count is its number of sections, which reads as a task count beside "N today", so the
+   * Focus thumbnail marks itself and its tile hides the count (LLD §6.2).
+   */
+  article:has([data-season-focus-tile]) [data-tile-count] {
+    display: none;
+  }
+}
+
+/*
+ * Season theme (SPECS FR-5.2, LLD §6.5). Season owns every token: ChloroFilOS's theme.css is not
+ * loaded and its Tailwind preset is not used (tailwind.config.js maps these tokens to utilities).
+ * Each block must declare all 19 shadcn/ui colour tokens: a missing one makes `hsl(var(--x))`
+ * invalid, which renders as a transparent background or a `currentColor` border.
+ *
+ * Values are HSL channel triplets (`H S% L%`), composed as `hsl(var(--x))`. ChloroFilOS toggles
+ * `.dark` on <html> (core/browser/theme.js) for the dark theme (the default) and for "system" when
+ * the device prefers dark, so Season themes through `:root` and `.dark`, not a media query.
+ *
+ * Palette: evergreen. Neutrals carry a faint green cast instead of the framework's slate blue.
+ * `--season-accent` drives `--primary` and `--ring` (primary buttons, the selected layout switch,
+ * tag chips, focus rings, progress bars, native controls via `accent-color`). The shadcn `--accent`
+ * token is the neutral hover surface, not a brand colour. Status tones (`--chlorofil-success`,
+ * `-warning`, `-info`, `--destructive`) stay semantic.
+ */
+:root {
+  --season-accent: 164 40% 31%; /* #2f6f5e, evergreen */
+  --season-accent-foreground: 0 0% 100%;
+
+  --background: 150 20% 98%;
+  --foreground: 165 30% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 165 30% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 165 30% 10%;
+  --primary: var(--season-accent);
+  --primary-foreground: var(--season-accent-foreground);
+  --secondary: 150 18% 95%;
+  --secondary-foreground: 165 30% 12%;
+  --muted: 150 18% 95%;
+  --muted-foreground: 160 9% 38%;
+  --accent: 150 18% 94%;
+  --accent-foreground: 165 30% 12%;
+  --destructive: 0 72.2% 50.6%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 150 14% 89%;
+  --input: 150 10% 80%;
+  --ring: var(--season-accent);
+  --radius: 0.5rem;
+
+  /* ChloroFilOS tones: the stage desktop and the shell's status colours. */
+  --chlorofil-desktop: 150 18% 95%;
+  --chlorofil-success: 158 64% 27%;
+  --chlorofil-warning: 30 90% 36%;
+  --chlorofil-info: 200 90% 32%;
+
+  /* The note-stack mark (src/views/shared/SeasonMark.tsx), as in public/favicon.svg. */
+  --season-mark-card: #2f6f5e;
+  --season-mark-back: #a7c9bb;
+  --season-mark-leaf: #e2c48a;
+  --season-mark-lines: #d4e7de;
+}
+
+.dark {
+  --season-accent: 162 45% 58%;
+  --season-accent-foreground: 165 35% 8%;
+
+  --background: 165 20% 8%;
+  --foreground: 150 16% 94%;
+  --card: 165 16% 13%;
+  --card-foreground: 150 16% 94%;
+  --popover: 165 16% 13%;
+  --popover-foreground: 150 16% 94%;
+  --primary: var(--season-accent);
+  --primary-foreground: var(--season-accent-foreground);
+  --secondary: 165 12% 21%;
+  --secondary-foreground: 150 16% 94%;
+  --muted: 165 12% 21%;
+  --muted-foreground: 155 9% 66%;
+  --accent: 165 12% 21%;
+  --accent-foreground: 150 16% 94%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 0 40% 8%;
+  --border: 165 12% 19%;
+  --input: 165 10% 32%;
+  --ring: var(--season-accent);
+  --radius: 0.5rem;
+
+  --chlorofil-desktop: 165 20% 8%;
+  --chlorofil-success: 152 55% 58%;
+  --chlorofil-warning: 43 96% 56%;
+  --chlorofil-info: 198 93% 60%;
+
+  --season-mark-card: #4a8a75;
+  --season-mark-back: #3b6357;
+  --season-mark-leaf: #e8cc95;
+  --season-mark-lines: #e3f0ea;
+}

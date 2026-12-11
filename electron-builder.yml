@@ -1,0 +1,26 @@
+# Season Desktop installers (DESKTOP.md §5): `npm run desktop:dist`.
+appId: app.season.desktop
+productName: Season
+directories:
+  output: release
+# The renderer is bundled by Vite and main/preload use only Electron and Node built-ins,
+# so no node_modules ship.
+files:
+  - "!node_modules/**"
+  - dist/**
+  - dist-electron/**
+  - electron/assets/**
+  - package.json
+protocols:
+  - name: Season
+    schemes: [season]
+icon: electron/assets/icon.png
+linux:
+  target: [AppImage, deb]
+  category: Office
+  maintainer: Season
+win:
+  target: [nsis]
+mac:
+  target: [dmg]
+  category: public.app-category.productivity

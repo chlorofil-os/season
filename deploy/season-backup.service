@@ -1,0 +1,10 @@
+[Unit]
+Description=Season backup: database dump and blob files
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=season
+Group=season
+UMask=0077
+ExecStart=/opt/season/deploy/backup.sh

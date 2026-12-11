@@ -1,0 +1,67 @@
+# Season behind Caddy (deploy/README.md): the built web app, /api → the backend on loopback, and
+# /mcp → the MCP server on loopback.
+# Any host name or address, with certificates from Caddy's own CA issued on demand (browsers warn
+# until its root is trusted). For a public name, replace `https://` with that name and drop the
+# `tls` block to get an ACME certificate.
+{
+	default_sni season.test
+}
+
+https:// {
+	tls internal {
+		on_demand
+	}
+
+	encode zstd gzip
+
+	handle_path /api/* {
+		# OAuth token introspection is for the MCP server on loopback only.
+		respond /oauth/introspect 404
+		reverse_proxy 127.0.0.1:4011 {
+			# Server-sent events (sync stream, /me/stream, assistant) must not be buffered.
+			flush_interval -1
+		}
+	}
+
+	# The MCP server (Streamable HTTP): one POST endpoint, JSON answers, no event streams; and its
+	# OAuth discovery: protected resource metadata (MCP server), authorization server metadata (API).
+	handle /mcp {
+		reverse_proxy 127.0.0.1:4015
+	}
+	handle /.well-known/oauth-protected-resource* {
+		reverse_proxy 127.0.0.1:4015
+	}
+	handle /.well-known/oauth-authorization-server* {
+		reverse_proxy 127.0.0.1:4011
+	}
+
+	handle {
+		root * /srv/season/web
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		header /index.html Cache-Control "no-cache"
+		# The app routes in the hash, so a missing file (robots.txt, llms.txt, a /.well-known
+		# document) is a 404, not index.html served as that file. `route` keeps this order:
+		# Caddy would otherwise run the try_files rewrite before respond.
+		@missingFile {
+			path_regexp \.[A-Za-z0-9]+$
+			not file
+		}
+		route {
+			respond @missingFile 404
+			try_files {path} /index.html
+			file_server
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+		-Server
+	}
+}
+
+http:// {
+	redir https://{host}{uri} permanent
+}

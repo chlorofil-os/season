@@ -1,0 +1,40 @@
+// Types for src/engine.mjs (plain JS derived from the ChloroFilOS contract fake).
+import type { IncomingMessage, ServerResponse } from "node:http";
+export const dirty: {
+  cards: Map<string, Set<string>>;
+  workspaces: Set<string>;
+  deleted: Set<string>;
+  mutations: Set<string>;
+  notifications: boolean;
+  blobs: Map<string, "put" | "delete">;
+};
+export function handle(req: IncomingMessage, res: ServerResponse): Promise<void>;
+export function setFlush(fn: () => Promise<void>): void;
+export function setDirectory(d: {
+  nameOf(id: string): string;
+  emailOf(id: string): string | undefined;
+  userIdByEmail(email: string): string | undefined;
+  groupMembers(id: string): string[];
+}): void;
+export function setOriginPolicy(fn: (origin: string) => boolean): void;
+export function provisionWorkspace(user: string, title: string): string;
+export function hasAnyWorkspace(user: string): boolean;
+export function workspaceById(id: string): any;
+export function serverState(): Record<string, unknown>;
+export function workspaceMeta(ws: any): Record<string, unknown>;
+export function cardRow(ws: any, id: string): { record: any; seq: number; parentId: string | null };
+export function mutationById(id: string): unknown;
+export function restoreServerState(state: Record<string, unknown>): void;
+export function restoreWorkspace(id: string, meta: any, cards: any[], versions: object[], activity: object[]): any;
+export function restoreMutation(id: string, value: unknown): void;
+export function forgetMutations(ids: string[]): void;
+export function setBlobPath(fn: (key: string) => string): void;
+export function blobByKey(key: string): { mime: string; size: number; bytes?: Buffer } | undefined;
+export function blobSaved(key: string): void;
+export function restoreBlob(key: string, mime: string, size: number): void;
+export function setTransport(fn: (record: Record<string, any>) => void): void;
+export function channelById(id: string): Record<string, any> | undefined;
+export function pushSubscriptionOf(user: string, endpoint: string): Record<string, any> | undefined;
+export function dropPushSubscription(user: string, endpoint: string): void;
+export function notificationState(): { inboxes: Record<string, unknown[]>; rest: Record<string, unknown> };
+export function restoreNotificationState(inboxRows: [string, unknown[]][], rest: Record<string, unknown> | undefined): void;

@@ -1,0 +1,45 @@
+[Unit]
+Description=Season MCP server (Streamable HTTP, docs/BACKEND.md §4.7)
+After=network-online.target season-api.service
+Wants=season-api.service
+
+[Service]
+User=season
+Group=season
+WorkingDirectory=/opt/season/server
+EnvironmentFile=/etc/season/season.env
+ExecStart=/usr/bin/node src/mcpHttp.ts
+Restart=on-failure
+RestartSec=2
+
+# Hardening: the MCP server keeps no state; it needs only loopback to the API server.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RemoveIPC=yes
+PrivateUsers=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+RestrictAddressFamilies=AF_INET AF_INET6
+# Not MemoryDenyWriteExecute: Node's JIT needs writable executable memory.
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

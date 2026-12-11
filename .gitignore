@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-electron/
+server/dist-runtime/
+out/
+tmp/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+release/
