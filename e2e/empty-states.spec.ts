@@ -1,4 +1,4 @@
-import { boot, expect, openTile, stage, test, tile, zoomOut } from "./fixtures";
+import { boot, expect, openTile, rowOf, stage, test, tile, zoomOut } from "./fixtures";
 import type { Locator, Page } from "@playwright/test";
 
 // LLD §6.6: empty states use Season's copy (src/strings.ts): Season views render EMPTY (full views
@@ -74,7 +74,7 @@ test("an empty list, an empty task, a saved view and the Trash show Season's emp
   await list.getByRole("button", { name: "Add Task", exact: true }).click();
   await list.getByRole("textbox", { name: "New task title" }).fill("Pick up keys");
   await page.keyboard.press("Enter");
-  const row = list.getByRole("option", { name: "Pick up keys", exact: true });
+  const row = rowOf(list, "Pick up keys");
   await expect(row).toBeVisible();
   await expect(list).not.toContainText("This list has no tasks yet.");
   await row.getByRole("button", { name: "Pick up keys", exact: true }).click();

@@ -1,4 +1,4 @@
-import { boot, expect, openTile, stage, test, zoomOut } from "./fixtures";
+import { boot, expect, openTile, rowOf, stage, test, zoomOut } from "./fixtures";
 
 // LLD §6.8 / §8.3: markdown notes. Typed markdown (list continuation, Ctrl/Cmd+B) renders in
 // Preview; ticking a checklist box rewrites that line of the stored notes, survives leaving the
@@ -7,8 +7,7 @@ test("task notes render markdown, and a ticked box is saved and undoable", async
   await boot(page);
   await openTile(page, "Inbox");
   const openTask = async () => {
-    await stage(page)
-      .getByRole("option", { name: "Zoom into a task", exact: true })
+    await rowOf(stage(page), "Zoom into a task")
       .getByRole("button", { name: "Zoom into a task", exact: true })
       .click();
     await expect(stage(page).getByRole("heading", { level: 1 })).toHaveText("Zoom into a task");

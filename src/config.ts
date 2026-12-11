@@ -178,6 +178,8 @@ export const SEASON_CONFIG: Explicit<MountOptions> = {
    * helpers, which use the device's local time zone.
    */
   locale: undefined,
+  /** Only the Web Components shell adopts these; Season mounts the React shell. */
+  cardStyleSheets: undefined,
   onError: (error, info) => {
     console.error(`[Season] ${info.phase} error on card ${info.cardId ?? "root"}:`, error);
   },

@@ -63,3 +63,12 @@ export async function localToday(page: Page): Promise<string> {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   });
 }
+
+/**
+ * A list row by its item's title. Since ChloroFilOS 0.3 a row is named by its content (the title
+ * followed by its controls' names, WCAG 2.5.3), so the title is matched at the start of the name.
+ */
+export function rowOf(scope: Locator, title: string): Locator {
+  const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return scope.getByRole("option", { name: new RegExp(`^${escaped}( |$)`) });
+}

@@ -1,4 +1,4 @@
-import { boot, expect, openTile, stage, test, zoomOut } from "./fixtures";
+import { boot, expect, openTile, rowOf, stage, test, zoomOut } from "./fixtures";
 
 // LLD §6.7: fields save drafts on commit, never per keystroke, and an edit survives navigation.
 // en-US makes the date input's segments numeric month / day / year, typed in that order.
@@ -39,7 +39,7 @@ test("a Season goal typed and left by browser Back is saved", async ({ page }) =
 test("tags: commas split, a leading # is dropped, and uncommitted text survives zooming out", async ({ page }) => {
   await boot(page);
   await openTile(page, "Inbox");
-  const row = stage(page).getByRole("option", { name: "Plan your Season", exact: true });
+  const row = rowOf(stage(page), "Plan your Season");
   await row.getByRole("button", { name: "Plan your Season", exact: true }).click();
   await expect(stage(page).getByRole("heading", { level: 1 })).toHaveText("Plan your Season");
 

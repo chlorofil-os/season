@@ -1,12 +1,11 @@
-import { boot, expect, openTile, stage, test } from "./fixtures";
+import { boot, expect, openTile, rowOf, stage, test } from "./fixtures";
 
 // LLD §6.8: notes save once typing pauses (1.5 s), without leaving the field; the footer says
 // "Saving…", then "Saved", and counts words and characters. The text is there after a reload.
 test("typed notes save while the field keeps focus and survive a reload", async ({ page }) => {
   await boot(page);
   await openTile(page, "Inbox");
-  await stage(page)
-    .getByRole("option", { name: "Zoom into a task", exact: true })
+  await rowOf(stage(page), "Zoom into a task")
     .getByRole("button", { name: "Zoom into a task", exact: true })
     .click();
   const notes = stage(page).getByRole("textbox", { name: "Notes" });

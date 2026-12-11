@@ -13,6 +13,9 @@ afterEach(runCleanups);
 
 const CLICKED_AT = new Date("2026-06-15T09:30:00.000Z");
 
+/** The card a menu entry's `when` is asked about (its third argument since ChloroFilOS 0.3). */
+const CARD = { id: "task", type: TASK_TYPE };
+
 async function createTask(rt: TestRuntime): Promise<string> {
   const res = await rt.registry.callTool(
     "workspace.card.create",
@@ -54,16 +57,16 @@ describe("task menu entries", () => {
     const complete = entryNamed(TASK_COMMAND_TEXT.complete);
     const reopen = entryNamed(TASK_COMMAND_TEXT.reopen);
     const open = taskOf(rt, id).data as TaskData;
-    expect(complete.when?.(open, {})).toBe(true);
-    expect(reopen.when?.(open, {})).toBe(false);
+    expect(complete.when?.(open, {}, CARD)).toBe(true);
+    expect(reopen.when?.(open, {}, CARD)).toBe(false);
 
     const res = await run(rt, id, complete);
     expect(res.isError).toBeFalsy();
     const done = taskOf(rt, id).data as TaskData;
     expect(done.status).toBe("done");
     expect(Date.parse(done.completedAt ?? "")).toBe(CLICKED_AT.getTime());
-    expect(complete.when?.(done, {})).toBe(false);
-    expect(reopen.when?.(done, {})).toBe(true);
+    expect(complete.when?.(done, {}, CARD)).toBe(false);
+    expect(reopen.when?.(done, {}, CARD)).toBe(true);
 
     expect((await run(rt, id, reopen)).isError).toBeFalsy();
     expect(taskOf(rt, id).data).toMatchObject({ status: "todo", completedAt: null });
@@ -71,7 +74,7 @@ describe("task menu entries", () => {
 
   it("Reopen is offered for a cancelled task, Complete is not", () => {
     const cancelled = { status: "cancelled" };
-    expect(entryNamed(TASK_COMMAND_TEXT.complete).when?.(cancelled, {})).toBe(false);
-    expect(entryNamed(TASK_COMMAND_TEXT.reopen).when?.(cancelled, {})).toBe(true);
+    expect(entryNamed(TASK_COMMAND_TEXT.complete).when?.(cancelled, {}, CARD)).toBe(false);
+    expect(entryNamed(TASK_COMMAND_TEXT.reopen).when?.(cancelled, {}, CARD)).toBe(true);
   });
 });

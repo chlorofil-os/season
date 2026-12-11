@@ -1,4 +1,4 @@
-import { boot, expect, localToday, openTile, stage, test, tile, zoomOut } from "./fixtures";
+import { boot, expect, localToday, openTile, rowOf, stage, test, tile, zoomOut } from "./fixtures";
 
 // LLD §8.3: create a task in the Inbox -> complete it -> the Focus count and the List rollup
 // update -> Undo (Ctrl/Cmd+Z) -> the task is open again.
@@ -11,7 +11,7 @@ test("complete a new Inbox task, then undo", async ({ page }) => {
   await stage(page).getByRole("button", { name: "Add Task", exact: true }).click();
   await stage(page).getByRole("textbox", { name: "New task title" }).fill("New Task");
   await page.keyboard.press("Enter");
-  const newRow = stage(page).getByRole("option", { name: "New Task", exact: true });
+  const newRow = rowOf(stage(page), "New Task");
   await expect(newRow).toBeVisible();
   await expect(stage(page)).toContainText("0/4 done");
 

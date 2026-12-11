@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { boot, expect, openTile, stage, stageToolbar, test, tile, zoomOut } from "./fixtures";
+import { boot, expect, openTile, rowOf, stage, stageToolbar, test, tile, zoomOut } from "./fixtures";
 
 // LLD §8.3 (Season lifecycle, SPECS FR-2.2):
 //  - close a Season with open tasks -> the dialog offers Move to Inbox -> Close is offered again;
@@ -88,6 +88,6 @@ test("a closed Season's subtree is read-only until it is reopened", async ({ pag
   await view.getByRole("button", { name: "Add Task", exact: true }).click();
   await view.getByRole("textbox", { name: "New task title" }).fill("After reopen");
   await page.keyboard.press("Enter");
-  await expect(view.getByRole("option", { name: "After reopen", exact: true })).toBeVisible();
+  await expect(rowOf(view, "After reopen")).toBeVisible();
   await expect(view).toContainText("0/1 done");
 });

@@ -112,6 +112,7 @@ const PREFIX_GROUPS: readonly (readonly [string, string])[] = [
   ["workspace.card.history", "history"],
   ["workspace.history.", "history"],
   ["workspace.undo", "history"],
+  ["workspace.redo", "history"],
   ["workspace.card.", "items"],
   ["workspace.share.", "items"],
   ["workspace.template.", "templates"],

@@ -425,6 +425,7 @@ export const SHELL_STRINGS = {
     back: "Back",
     forward: "Forward",
     undo: "Undo the last change on this device",
+    redo: "Redo the change you just undid",
     duplicate: "Duplicate the focused item",
     moveBefore: "Move the focused item before the previous one",
     moveAfter: "Move the focused item after the next one",

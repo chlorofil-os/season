@@ -1,4 +1,4 @@
-import { boot, expect, openTile, stage, test, tile } from "./fixtures";
+import { boot, expect, openTile, rowOf, stage, test, tile } from "./fixtures";
 
 // LLD §6.2: an "Add …" button asks for the title first. Clicking it focuses a title field, so
 // typing names the new card and Enter adds exactly one card with that title. Nothing is added as
@@ -19,8 +19,8 @@ test("Add Task in the Inbox: type a title, Enter -> one task with that title", a
   await page.keyboard.press("Enter");
 
   await expect(rows).toHaveCount(4);
-  await expect(view.getByRole("option", { name: "Buy oat milk", exact: true })).toHaveCount(1);
-  await expect(view.getByRole("option", { name: "New Task", exact: true })).toHaveCount(0);
+  await expect(rowOf(view, "Buy oat milk")).toHaveCount(1);
+  await expect(rowOf(view, "New Task")).toHaveCount(0);
   await expect(view).toContainText("0/4 done");
   await expect(add).toBeFocused();
 
@@ -69,7 +69,7 @@ test("Add Checklist Item in a task: type a title, Enter -> one item with that ti
   await page.keyboard.press("Enter");
 
   await expect(items).toHaveCount(1);
-  await expect(items).toHaveAccessibleName("Pack the charger");
-  await expect(view.getByRole("option", { name: "New Checklist Item", exact: true })).toHaveCount(0);
+  await expect(items).toHaveAccessibleName(/^Pack the charger( |$)/);
+  await expect(rowOf(view, "New Checklist Item")).toHaveCount(0);
   await expect(add).toBeFocused();
 });
